@@ -108,6 +108,7 @@ const CABLE_OK='.pEC=O';         // ケーブルが通れる
 const PROG_KEY='hitori-denpa.v1',EX_KEY='hitori-denpa.ex2.v1',TEACHER=new URLSearchParams(location.search).has('teacher');
 let PROG={};try{PROG=JSON.parse(localStorage.getItem(PROG_KEY))||{};}catch(e){}
 const saveProg=()=>{try{localStorage.setItem(PROG_KEY,JSON.stringify(PROG));}catch(e){}};
+const EXPW='1210',EXU_KEY='hitori-denpa.exunlock.v1';let EXU=false;try{EXU=localStorage.getItem(EXU_KEY)==='1';}catch(e){}
 
 /* ===== 状態 ===== */
 let C=null,P=[],W=20,H=14;
@@ -284,7 +285,15 @@ function furnRemove(){const f=S.furn.find(f=>f.id===S.sel);if(!f||!f.placed)retu
 
 /* ===== 画面 ===== */
 const $=id=>document.getElementById(id);
-function unlockedId(id){if(TEACHER)return true;if(id==='ex')return !!PROG[2];return id===0||!!PROG[CASES[id-1].id];}
+function askExPw(){document.querySelectorAll('.over').forEach(o=>o.remove());const d=document.createElement('div');d.className='over';
+ d.innerHTML=`<div class="dlg"><h3>EXモードの解除</h3><div class="bd"><p>先生から伝えられたパスワードを入力してください。</p>
+ <input id="pw-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="width:100%;font-size:22px;padding:8px 10px;border:2px solid #11B700;letter-spacing:.3em;box-sizing:border-box">
+ <p id="pw-msg" style="color:#C0392B;min-height:1.4em;margin:6px 0 0"></p></div>
+ <div class="ft"><button class="b" id="pw-x">やめる</button><button class="b on" id="pw-ok">解除する</button></div></div>`;
+ document.body.appendChild(d);const inp=$('pw-in');setTimeout(()=>inp.focus(),50);
+ const go=()=>{if(inp.value.trim()===EXPW){EXU=true;try{localStorage.setItem(EXU_KEY,'1');}catch(e){}d.remove();S.selId='ex';brief('ex');}else{$('pw-msg').textContent='パスワードが違います。';inp.value='';inp.focus();}};
+ $('pw-ok').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};$('pw-x').onclick=()=>{d.remove();if(S.screen==='select')panelSelect();};}
+function unlockedId(id){if(TEACHER)return true;if(id==='ex')return EXU;return id===0||!!PROG[CASES[id-1].id];}
 function stageName(id){return id==='ex'?'EXモード':`CASE ${CASES[id].id}　${CASES[id].name}`;}
 function tabs(){$('tabs').innerHTML=S.screen==='play'?`<span style="font-size:13px;align-self:center;margin-right:6px">${S.ex?'EXモード':`CASE ${C.id}　${C.name}`}</span><button id="t-sel">ステージ選択</button>`:'';
  const b=$('t-sel');if(b)b.onclick=()=>{S.selId=S.ex?'ex':CASES.indexOf(C);showSelect();};}
@@ -292,13 +301,13 @@ function previewRoom(id){if(id==='ex'){S.ex=true;C=null;S.furn=[];P=EXPLAN.slice
  W=20;H=14;S.mode='edit';S.cab={};S.clear=false;markCells([]);buildRoom();placeDevices();drawCables();render();}
 function showSelect(){S.screen='select';S.el=48;S.zoom=1;S.top=false;document.querySelectorAll('.over').forEach(o=>o.remove());tabs();panelSelect();previewRoom(S.selId);}
 function panelSelect(){const ids=[0,1,2,'ex'];
- $('pn').innerHTML=`<div class="eb">ルーターと暮らす</div><h2>ステージ選択</h2><p class="who">ステージを選ぶと、左に部屋が表示されます。前のステージをクリアすると、次のステージに挑戦できます。</p>
+ $('pn').innerHTML=`<div class="eb">ルーターと暮らす</div><h2>ステージ選択</h2><p class="who">ステージを選ぶと、左に部屋が表示されます。前のステージをクリアすると、次のステージに挑戦できます。EXモードは、先生が伝えるパスワードで解除します。</p>
  ${ids.map(id=>{const ok=unlockedId(id),pr=id==='ex'?null:PROG[CASES[id].id];const sub=id==='ex'?'間取りは固定。家具を置いてから配線する':CASES[id].who;
-  return `<button class="card ${S.selId===id?'on':''}" data-s="${id}" ${ok?'':'disabled'}><b>${stageName(id)}${pr?`<span class="s">${'★'.repeat(pr.l)}</span>`:''}</b><small>${ok?sub:(id==='ex'?'CASE 2をクリアすると挑戦できます':`CASE ${id}をクリアすると挑戦できます`)}</small></button>`;}).join('')}
+  return `<button class="card ${S.selId===id?'on':''}" data-s="${id}" ${ok||id==='ex'?'':'disabled'}><b>${stageName(id)}${pr?`<span class="s">${'★'.repeat(pr.l)}</span>`:''}</b><small>${ok?sub:(id==='ex'?'パスワードで解除（先生の合図で）':`CASE ${id}をクリアすると挑戦できます`)}</small></button>`;}).join('')}
  <div class="row2" style="grid-template-columns:1fr;margin-top:12px"><button class="b on" id="s-go">このステージを始める</button></div>`;
  $('pn').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s==='ex'?'ex':+b.dataset.s;S.selId=id;panelSelect();previewRoom(id);});
  $('s-go').onclick=()=>brief(S.selId);}
-function brief(id){if(!unlockedId(id))return;S.screen='brief';S.selId=id;tabs();previewRoom(id);
+function brief(id){if(id==='ex'&&!unlockedId('ex')){askExPw();return;}if(!unlockedId(id))return;S.screen='brief';S.selId=id;tabs();previewRoom(id);
  const cs=id==='ex'?EXC:CASES[id],bf=BRIEF[id==='ex'?'ex':CASES[id].id];const prevC=C;C=id==='ex'?null:CASES[id];
  const conds=cs.conds.map(c=>`<li>${condText(c)}</li>`).join('');C=prevC;
  const devs=[`Wi-Fiルーター ×1`].concat(cs.rep?['中継器 ×1']:[]).concat(cs.cables.map(c=>`LANケーブル（${c.name}用・${c.max}マス）`));
