@@ -10,7 +10,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .top h1{font-size:19px}.top .logo{width:22px;height:22px;background:var(--acc)}
 .top .st{margin-left:auto;display:flex;gap:6px}.top .st button{border:2px solid var(--fg);padding:4px 12px;font-size:13px;background:var(--bg)}.top .st button.on{background:var(--fg);color:var(--bg)}.top .st button:disabled{opacity:.3;cursor:not-allowed}
 .top .st button .s{color:var(--star);margin-left:4px;font-size:11px}
-#view{position:absolute;left:0;top:58px;bottom:0;right:390px;touch-action:none}
+#view{position:absolute;left:0;top:58px;bottom:0;right:390px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #view canvas{display:block}
 #labs{position:absolute;left:0;top:58px;right:390px;bottom:0;pointer-events:none;overflow:hidden}
 .lab{position:absolute;font-size:12px;font-weight:700;background:var(--pn);border:1px solid var(--fg);padding:1px 6px;transform:translate(-50%,-130%);white-space:nowrap}
@@ -54,6 +54,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .brief em{font-style:normal;font-weight:700;background:#FFE58F;padding:0 3px}
 .brief h4{font-size:14px;margin-top:10px;border-bottom:2px solid var(--fg);padding-bottom:2px}
 .brief ul{list-style:none;margin-top:4px}.brief li{font-size:13.5px;line-height:1.7;padding-left:1em;text-indent:-1em}.brief li::before{content:"・"}
+.over.rv{inset:58px 0 0 auto;width:390px;background:transparent;display:block}
+.over.rv .dlg{width:100%;height:100%;max-height:none;box-shadow:none;border:0;border-left:2px solid var(--fg)}
+.over.rv .dlg .bd{flex:1}
+.over.rv .stars span{font-size:26px}
+.over.rv .ft{justify-content:stretch;flex-wrap:nowrap}.over.rv .ft .b{flex:1;padding:9px 4px;white-space:nowrap;font-size:13px}
+.over.rv .bd,.over.rv .bd *{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.brief ul.bc li{font-size:22px;line-height:1.6;font-weight:700;padding:6px 0 6px 1.1em;border-bottom:1px solid #DDD}
+.brief ul.bc li::before{content:"□ "}
+.brief h4{font-size:16px}
+.brief .ft .b{padding:6px 14px;font-size:13px;box-shadow:2px 2px 0 var(--fg)}
 .brief .who{font-size:13.5px;line-height:1.7;background:#F4F5F7;border-left:4px solid var(--fg);padding:6px 10px;margin-top:4px}
 @keyframes pop{from{transform:scale(2);opacity:0}}
 @media(max-width:900px){#view,#labs{right:0;bottom:340px}.pn{top:auto;height:340px;width:auto;left:0;border-left:0;border-top:2px solid var(--fg)}.toast{left:50%;bottom:360px}}
@@ -83,11 +93,11 @@ const CASES=[
   start:{rt:[2,7]},cables:[{src:'G',name:'ゲーム機',max:10}],rep:false,
   conds:[{t:'sig',ch:'B',name:'ベッド'},{t:'sig',ch:'D',name:'机'},{t:'wire',src:'G'}]},
  {id:2,name:'1K',who:'専門学校1年生。机のデスクトップパソコンで課題、夜はベッドで動画。光回線を引いたばかり。',
-  rows:["####################","#WWW#KKKM#SS....DDD#","#WWW#....#C.....DPD#","#WWW=....#.......C.~","#####....#.........~","#..C.....=.........#","#........#.........#","#E.......#.....BBBB~","#........#.....BBBB~","#........#.C...BBBB#","#.....C..#.TT......#","#........#........O#","#........#.........#","####################"],
+  rows:["####################","#WWW#KKKM#SS....DDD#","#WWW#....#C.....DPD#","#WWW=....#.......C.~","#####....#.........~","#..C.....=.........#","#........#.........#","#E.......#.....BBBB~","#........#.....BBBB~","#........#C....BBBB#","#.......C#.TT......#","#........#........O#","#........#.........#","####################"],
   start:{rt:[2,6]},cables:[{src:'O',name:'光コンセント（ONU）',max:20},{src:'P',name:'パソコン',max:6}],rep:false,
   conds:[{t:'sig',ch:'B',name:'ベッド'},{t:'sig',ch:'D',name:'机'},{t:'wire',src:'O'},{t:'wire',src:'P'},{t:'power'}]},
  {id:3,name:'1LDK',who:'社会人1年目。寝室のベッドで動画、リビングの机でテレワーク、テレビの横のゲーム機で遊ぶ。',
-  rows:["####################","#WW#KKKM.....#.BBBB#","#WW#.........#.BBBB#","#WW=........p=.BBBB#","####...C....p#...CS#","#..C=.ppppppp#######","#...#..............~","#E..#.SS......DDD..~","#...#.........DDDSC#","#...#..............#","#...#.TTG....C.....~","#...#..............#","#...#O.............#","####################"],
+  rows:["####################","#WW#KKKM....C#.BBBB#","#WW#.........#.BBBB#","#WW=........p=.BBBB#","####........p#...CS#","#..C=.ppppppp#######","#...#..............~","#E..#.SS......DDD..~","#...#.........DDDSC#","#...#..............#","#...#.TTG..........~","#...#..............#","#...#O.......C.....#","####################"],
   start:{rt:[2,7],rep:[2,10]},cables:[{src:'O',name:'光コンセント（ONU）',max:20},{src:'G',name:'ゲーム機',max:12}],rep:true,
   conds:[{t:'sig',ch:'B',name:'寝室のベッド'},{t:'sig',ch:'D',name:'リビングの机'},{t:'wire',src:'O'},{t:'wire',src:'G'},{t:'power'},{t:'walk'}]}];
 const EXPLAN=["####################","#WWW#KKKKM........C#","#WWW#..............#","#WWW=..............~","#####..............~","#...=..............#","#...#..............#","#...#..............~","#...#.............C#","#...#..............~","#...#..............#","#...#.............O#","#E..#C.............#","####################"];
@@ -98,7 +108,7 @@ const BRIEF={
  1:{title:'はじめての部屋',points:['ルーターを動かすと、<em>床の色（電波の強さ）</em>がすぐに変わる','ゲーム機は、ゲーム機から指でなぞって<em>LANケーブル</em>でつなぐ','クリアすると「電波の評価」と「暮らしの評価」が出る。<em>暮らしの評価に注目</em>']},
  2:{title:'光回線を引いた部屋',points:['<em>光コンセント（ONU）とルーター</em>を、LANケーブルでつなぐ','パソコンも有線でつなぐ。<em>ケーブルの長さには限り</em>がある','ルーターは電源のため、<em>コンセントの隣</em>に置く','クリア後は、<em>先輩</em>が現実の暮らしの視点から指摘してくれる']},
  3:{title:'壁のある1LDK（任意）',points:['早く終えた人向けのステージ。先にEXモードに進んでもよい','寝室は壁の向こう。<em>中継器</em>をドラッグして電波を中継する','中継器は、ルーターの電波が<em>「普通」以上</em>の場所でだけ働く','<em>通路（斜線のマス）</em>にケーブルを通さない']},
- ex:{title:'家具から考える',points:['<em>間取りは固定</em>。家具を「置く」で出し、ドラッグで動かす','「家具を動かす」と「配線する」を切り替えて進める','配線した後に家具を動かすと、<em>ケーブルは外れる（二度手間）</em>','全ての家具を置き、電波と配線の条件を満たすとクリア']}};
+ ex:{title:'家具から考える',points:['<em>間取りは固定</em>。家具を「置く」で出し、ドラッグで動かす','<em>家具モード</em>と<em>配線モード</em>をボタンで切り替える。切り替えてもケーブルは外れない','ケーブルにぶつかる場所へ家具を動かすと、<em>そのケーブルは外れる</em>','全ての家具を置き、電波と配線の条件を満たすとクリア']}};
 const NAMES={B:'ベッド',D:'机',G:'ゲーム機',P:'パソコン',T:'テレビ',M:'電子レンジ',W:'浴室',K:'台所',O:'光コンセント',S:'棚',E:'玄関'};
 const HT={'#':1.6,'~':1.6,'W':.5,'K':.9,'M':1.15,'D':.75,'S':1.0,'B':.45,'T':.6,'G':.25,'P':.75,'O':.12,'C':.06};
 const COL={'#':0x2B2B2B,'~':0x2B2B2B,'W':0x9BB7D4,'K':0xD8D2C4,'M':0xE4572E,'D':0xD8D2C4,'S':0xB98B5E,'B':0x9BB7D4,'T':0x555555,'G':0xF3A712,'P':0xD8D2C4,'O':0xF3A712,'C':0xF3D36B};
@@ -108,11 +118,11 @@ const CABLE_OK='.pEC=O';         // ケーブルが通れる
 const PROG_KEY='hitori-denpa.v1',EX_KEY='hitori-denpa.ex2.v1',TEACHER=new URLSearchParams(location.search).has('teacher');
 let PROG={};try{PROG=JSON.parse(localStorage.getItem(PROG_KEY))||{};}catch(e){}
 const saveProg=()=>{try{localStorage.setItem(PROG_KEY,JSON.stringify(PROG));}catch(e){}};
-const EXPW='1210',EXU_KEY='hitori-denpa.exunlock.v1';let EXU=false;try{EXU=localStorage.getItem(EXU_KEY)==='1';}catch(e){}
+const PWS={1:'2222',2:'0303',ex:'1210'},PWKEY=id=>id==='ex'?'hitori-denpa.exunlock.v1':'hitori-denpa.unlock'+id+'.v1';const UNL={};for(const k of [1,2,'ex']){try{UNL[k]=localStorage.getItem(PWKEY(k))==='1';}catch(e){UNL[k]=false;}}
 
 /* ===== 状態 ===== */
 let C=null,P=[],W=20,H=14;
-const S={screen:'select',selId:0,rt:[0,0],rep:null,cab:{},furn:[],sel:null,clear:false,az:0,el:72,zoom:1,top:true,mode:'play',paint:'#',ex:false};
+const S={screen:'select',selId:0,rt:[0,0],rep:null,cab:{},furn:[],sel:null,clear:false,az:0,el:89,zoom:1,pan:[0,0],tool:'furn',top:true,mode:'play',paint:'#',ex:false};
 const at=(x,y)=>(P[y]||'')[x]||'#';
 const same=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
 const key=c=>c[0]+','+c[1];
@@ -178,11 +188,14 @@ function markCells(list){while(MARKS.children.length){const m=MARKS.children.pop
 
 /* ===== カメラ ===== */
 let camCur=null;
-function camTarget(){const asp=Math.max(.6,Math.min(1.6,view.clientWidth/Math.max(1,view.clientHeight))),d=33*Math.max(1,1.25/asp)/S.zoom,a=S.az,e=S.el*Math.PI/180;
- return new THREE.Vector3(W/2+Math.sin(a)*Math.cos(e)*d,Math.sin(e)*d,H/2+Math.cos(a)*Math.cos(e)*d);}
-function camNow(){camCur=camTarget();CAM.position.copy(camCur);CAM.lookAt(W/2,0,H/2);render();}
+function camLook(){return new THREE.Vector3(W/2+S.pan[0],0,H/2+S.pan[1]);}
+function camTarget(){const asp=Math.max(.6,Math.min(1.6,view.clientWidth/Math.max(1,view.clientHeight))),t=Math.tan(17*Math.PI/180),d=Math.max((H/2+.5)/t,(W/2+.5)/(t*asp))/S.zoom,a=S.az,e=S.el*Math.PI/180,L=camLook();
+ return new THREE.Vector3(L.x+Math.sin(a)*Math.cos(e)*d,Math.sin(e)*d,L.z+Math.cos(a)*Math.cos(e)*d);}
+function clampPan(){const mx=W/2*(1-1/S.zoom),my=H/2*(1-1/S.zoom);S.pan=[Math.max(-mx,Math.min(mx,S.pan[0])),Math.max(-my,Math.min(my,S.pan[1]))];}
+function setZoom(z){S.zoom=Math.max(1,Math.min(3,z));clampPan();camNow();}
+function camNow(){camCur=camTarget();CAM.position.copy(camCur);CAM.lookAt(camLook());render();}
 function camAnim(){const to=camTarget(),from=camCur?camCur.clone():to.clone(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:350;
- const step=()=>{const k=dur?Math.min(1,(performance.now()-t0)/dur):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camCur=from.clone().lerp(to,e);CAM.position.copy(camCur);CAM.lookAt(W/2,0,H/2);render();if(k<1)requestAnimationFrame(step);};step();}
+ const step=()=>{const k=dur?Math.min(1,(performance.now()-t0)/dur):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camCur=from.clone().lerp(to,e);CAM.position.copy(camCur);CAM.lookAt(camLook());render();if(k<1)requestAnimationFrame(step);};step();}
 
 /* ===== ラベル ===== */
 const labsEl=document.getElementById('labs');
@@ -209,17 +222,17 @@ function realChecks(){const out=[],rt=S.rt,add=(t,why,cells)=>out.push({t,why,ce
  const devs=[['ルーター',rt]].concat(S.rep?[['中継器',S.rep]]:[]),hasCond=t=>{const cc=S.ex?EXC:C;return !!cc&&cc.conds.some(x=>x.t===t);};
  for(const [nm,c] of devs){const h=at(...c);
   if(FLOORISH.includes(h)){const open=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]].every(([dx,dy])=>FLOORISH.includes(at(c[0]+dx,c[1]+dy)));
-   if(open)add(`${nm}が部屋の真ん中の床にある`,'踏んだり、掃除機をぶつけたりしやすい。壁際や家具の上に置こう。',[c]);else add(`${nm}を床に直置きしている`,'ほこりを吸い込みやすく、電波も広がりにくい。棚や机の上がよい。',[c]);}
-  if(!powered(c)&&!hasCond('power'))add(`${nm}がコンセントから遠い`,'延長コードが部屋を横切ることになる。',[c]);
-  if(near(c,'WK',1))add(`${nm}が水回り・台所のすぐ近く`,'湿気や油、熱で故障しやすい。',[c]);
-  if(near(c,'M',2))add(`${nm}が電子レンジの近く`,'電波が乱れ、熱の影響も受ける。',[c]);
-  if(near(c,'~',1))add(`${nm}が窓際にある`,'直射日光で熱くなり、外へ電波が漏れやすい。',[c]);
-  if(near(c,'E',2))add(`${nm}が玄関の近く`,'来客にルーターのシール（SSIDとパスワード）を見られやすい。',[c]);}
- const O=cellsOf('O')[0];if(O&&!wiredCh('O')){const L=bfsLen(O,rt);if(L>6)add('光コンセント（ONU）からルーターが遠い',`ONUとルーターは本当はケーブルでつなぐ。今の場所だと約${L}マスのケーブルが必要になる。`,[O,rt]);}
+   if(open)add(`${nm}が<wbr>部屋の真ん中の<wbr>床にある`,'踏んだり、<wbr>掃除機をぶつけたり<wbr>しやすい。<wbr>壁際や<wbr>家具の上に置こう。',[c]);else add(`${nm}を<wbr>床に直置きしている`,'ほこりを<wbr>吸い込みやすく、<wbr>電波も<wbr>広がりにくい。<wbr>棚や机の上が<wbr>よい。',[c]);}
+  if(!powered(c)&&!hasCond('power'))add(`${nm}が<wbr>コンセントから遠い`,'延長コードが<wbr>部屋を横切る<wbr>ことになる。',[c]);
+  if(near(c,'WK',1))add(`${nm}が<wbr>水回り・台所の<wbr>すぐ近く`,'湿気や油、<wbr>熱で<wbr>故障しやすい。',[c]);
+  if(near(c,'M',2))add(`${nm}が<wbr>電子レンジの近く`,'電波が乱れ、<wbr>熱の影響も<wbr>受ける。',[c]);
+  if(near(c,'~',1))add(`${nm}が<wbr>窓際にある`,'直射日光で<wbr>熱くなり、<wbr>外へ電波が<wbr>漏れやすい。',[c]);
+  if(near(c,'E',2))add(`${nm}が<wbr>玄関の近く`,'来客に<wbr>ルーターのシール<wbr>（SSIDとパスワード）を<wbr>見られやすい。',[c]);}
+ const O=cellsOf('O')[0];if(O&&!wiredCh('O')){const L=bfsLen(O,rt);if(L>6)add('光コンセント（ONU）から<wbr>ルーターが遠い',`ONUとルーターは<wbr>本当は<wbr>ケーブルでつなぐ。<wbr>今の場所だと<wbr>約${L}マスの<wbr>ケーブルが<wbr>必要になる。`,[O,rt]);}
  const cc=cabCells(),door=cc.filter(c=>at(...c)==='='),walk=cc.filter(c=>at(...c)==='p'),mid=cc.filter(c=>[[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dy])=>FLOORISH.includes(at(c[0]+dx,c[1]+dy))));
- if(door.length)add('ケーブルがドアの下を通っている','開け閉めで挟まって傷む。ドアを避ける道を考えよう。',door);
- if(walk.length&&!hasCond('walk'))add('ケーブルが通路を横切っている','通るたびにつまずく。',walk);
- if(mid.length>=3)add('ケーブルが部屋の真ん中を通っている','つまずきやすく、掃除もしにくい。壁沿いに這わせよう。',mid);
+ if(door.length)add('ケーブルが<wbr>ドアの下を<wbr>通っている','開け閉めで<wbr>挟まって傷む。<wbr>ドアを避ける道を<wbr>考えよう。',door);
+ if(walk.length&&!hasCond('walk'))add('ケーブルが<wbr>通路を<wbr>横切っている','通るたびに<wbr>つまずく。',walk);
+ if(mid.length>=3)add('ケーブルが<wbr>部屋の真ん中を<wbr>通っている','つまずきやすく、<wbr>掃除もしにくい。<wbr>壁沿いに<wbr>這わせよう。',mid);
  return out;}
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function stars(){const cov=coverage(),rc=realChecks().length;return{wave:cov>=90?3:cov>=70?2:1,life:rc===0?3:rc<=2?2:1,cov,rc};}
@@ -229,7 +242,7 @@ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(ne
 function setRay(e){const r=view.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,CAM);}
 function cellAt(e){setRay(e);const p=new THREE.Vector3();if(!ray.ray.intersectPlane(plane,p))return null;const c=[Math.floor(p.x),Math.floor(p.z)];return c[0]<0||c[1]<0||c[0]>=W||c[1]>=H?null:c;}
 function hit(g){if(!g.visible)return false;return ray.intersectObject(g.userData.pick).length>0;}
-let furnOff=[0,0],furnMoved=false,drag=null,dragSrc=null,pts=new Map(),last=null,pinch0=0,zoom0=1;
+let pendT=null,pendAt=null,rtRide=false,furnOff=[0,0],furnMoved=false,drag=null,dragSrc=null,pts=new Map(),last=null,pinch0=0,zoom0=1;
 function nearestSrc(c){let best=null,bd=9;for(const s of srcCells()){const d=Math.max(Math.abs(s[0]-c[0]),Math.abs(s[1]-c[1]));if(d<=1&&d<bd){bd=d;best=s;}}return best;}
 function bridge(from,to,used){const prev=new Map([[key(from),null]]),q=[from],lim=Math.abs(from[0]-to[0])+Math.abs(from[1]-to[1])+4;
  while(q.length){const c=q.shift();if(same(c,to))break;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=[c[0]+dx,c[1]+dy],k=key(n);if(prev.has(k)||used.has(k))continue;
@@ -241,43 +254,50 @@ function moveDev(which,c){const cur=which==='rt'?S.rt:S.rep;if(same(c,cur))retur
 view.addEventListener('pointerdown',e=>{if(S.clear||S.screen!=='play')return;view.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===2){drag='pinch';const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom0=S.zoom;GHOST.visible=false;return;}
  setRay(e);const c=cellAt(e);
- if(S.mode==='edit'){const f=c&&furnAt(c);if(f){drag='furn';S.sel=f.id;furnOff=[c[0]-f.x,c[1]-f.y];furnMoved=false;panelEx();}else{drag='orbit';last=[e.clientX,e.clientY];}return;}
- const exact=c&&srcCells().find(s=>same(s,c));if(exact&&!same(c,S.rt)){drag='cable';dragSrc=key(exact);S.cab[dragSrc]=[exact];drawCables();guide(`${NAMES[at(...exact)]}からルーターまで、指でなぞってください。`);return;}
+ const exact=c&&srcCells().find(s=>same(s,c));if(exact&&!same(c,S.rt)&&S.ex&&S.tool==='furn'&&furnAt(exact)){drag='furn';startFurn(furnAt(exact),exact);return;}
+ if(false){drag='pend';dragSrc=key(exact);pendAt=[e.clientX,e.clientY];clearTimeout(pendT);pendT=setTimeout(()=>{if(drag!=='pend')return;const f=furnAt(exact);drag='furn';dragSrc=null;startFurn(f,exact);toast(`${FURN.find(d=>d.id===f.id).name}を動かせます。`);},450);return;}
+ if(exact&&!same(c,S.rt)){drag='cable';dragSrc=key(exact);S.cab[dragSrc]=[exact];drawCables();guide(`${NAMES[at(...exact)]}からルーターまで、指でなぞってください。`);return;}
  if(hit(RT)){drag='rt';guide('ルーターを動かしています。緑の四角が出る場所に置けます。');return;}
  if(S.rep&&hit(REP)){drag='rep';guide('中継器を動かしています。ルーターの電波が「普通」以上の場所に置くと働きます。');return;}
+ if(S.ex&&S.tool==='furn'){const f=c&&furnAt(c);if(f){drag='furn';startFurn(f,c);return;}drag='pan';last=[e.clientX,e.clientY];return;}
  const s=c&&nearestSrc(c);if(s){drag='cable';dragSrc=key(s);S.cab[dragSrc]=[s];drawCables();guide(`${NAMES[at(...s)]}からルーターまで、指でなぞってください。`);return;}
- drag='orbit';last=[e.clientX,e.clientY];});
+ drag='pan';last=[e.clientX,e.clientY];});
 view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
- if(drag==='pinch'&&pts.size===2){const [a,b]=[...pts.values()];S.zoom=Math.max(.7,Math.min(2.2,zoom0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0));camNow();return;}
- if(drag==='orbit'){const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];S.az-=dx*.008;S.el=Math.max(30,Math.min(85,S.el+dy*.25));S.top=S.el>60;const t=document.getElementById('v-t');if(t)t.textContent=S.top?'斜めから見る':'真上から見る';camNow();return;}
+ if(drag==='pinch'&&pts.size===2){const [a,b]=[...pts.values()];setZoom(zoom0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0);return;}
+ if(drag==='pend'){if(Math.hypot(e.clientX-pendAt[0],e.clientY-pendAt[1])>14){clearTimeout(pendT);drag='cable';const s0=dragSrc.split(',').map(Number);S.cab[dragSrc]=[s0];drawCables();guide(`${NAMES[at(...s0)]}からルーターまで、指でなぞってください。`);}else return;}
+ if(drag==='pan'){if(S.zoom<=1.01)return;const r=view.getBoundingClientRect(),k=(W/r.width)/S.zoom*1.1;S.pan[0]-=(e.clientX-last[0])*k;S.pan[1]-=(e.clientY-last[1])*k;last=[e.clientX,e.clientY];clampPan();camNow();return;}
  const c=cellAt(e);if(!c)return;
- if(drag==='furn'){const f=S.furn.find(f=>f.id===S.sel);const nx=c[0]-furnOff[0],ny=c[1]-furnOff[1];if(f&&(nx!==f.x||ny!==f.y)&&furnFree(f,nx,ny,f.w,f.h)){f.x=nx;f.y=ny;furnMoved=true;stampEx();buildRoom();render();}return;}
+ if(drag==='furn'){const f=S.furn.find(f=>f.id===S.sel);const nx=c[0]-furnOff[0],ny=c[1]-furnOff[1];if(f&&(nx!==f.x||ny!==f.y)&&furnFree(f,nx,ny,f.w,f.h)){if(rtRide)S.rt=[S.rt[0]+nx-f.x,S.rt[1]+ny-f.y];f.x=nx;f.y=ny;furnMoved=true;stampEx();buildRoom();placeDevices();render();}return;}
  if(drag==='rt'||drag==='rep'){const ok=CAN_PLACE.includes(at(...c));GHOST.visible=true;GHOST.material.color.set(ok?0x29A078:0xE4572E);GHOST.position.set(c[0]+.5,devY(c)-.14,c[1]+.5);if(ok)moveDev(drag,c);else render();return;}
  if(drag==='cable'){const path=S.cab[dragSrc],tail=path[path.length-1];if(same(c,tail))return;
   const idx=path.findIndex(p=>same(p,c));if(idx>=0){S.cab[dragSrc]=path.slice(0,idx+1);drawCables();update();return;}
   if(same(tail,S.rt))return;const add=bridge(tail,c,new Set(path.map(key)));if(!add)return;const max=cabMax(at(...path[0]));
   for(const n of add){if(same(n,S.rt)){path.push(n);break;}if(path.length>=max){toast(`ケーブルの長さ（${max}マス）が足りません。`);break;}path.push(n);}
   drawCables();update();}});
-const endDrag=e=>{pts.delete(e.pointerId);if(pts.size)return;GHOST.visible=false;
+const endDrag=e=>{pts.delete(e.pointerId);if(pts.size)return;GHOST.visible=false;clearTimeout(pendT);if(drag==='pend'){const s0=dragSrc.split(',').map(Number),f=furnAt(s0);drag=null;dragSrc=null;if(f){S.sel=f.id;panelEx();toast(`${FURN.find(d=>d.id===f.id).name}を選びました。矢印ボタンか長押しで動かせます。`);}}
  if(drag==='cable'){const l=S.cab[dragSrc],nm=NAMES[at(...l[0])];if(connected(dragSrc))toast(`${nm}とルーターをつなぎました。`);else{if(l.length>1)toast('ルーターまで届いていません。もう一度なぞりましょう。');delete S.cab[dragSrc];}dragSrc=null;drawCables();}
  if(drag==='furn'&&furnMoved)afterFurn();
  drag=null;update();};
 view.addEventListener('pointerup',endDrag);view.addEventListener('pointercancel',endDrag);
-view.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(.7,Math.min(2.2,S.zoom*(e.deltaY<0?1.08:.93)));camNow();},{passive:false});
+view.addEventListener('wheel',e=>{e.preventDefault();setZoom(S.zoom*(e.deltaY<0?1.08:.93));},{passive:false});
+function startFurn(f,c){S.sel=f.id;furnOff=[c[0]-f.x,c[1]-f.y];furnMoved=false;rtRide=S.rt[0]>=f.x&&S.rt[0]<f.x+f.w&&S.rt[1]>=f.y&&S.rt[1]<f.y+f.h;panelEx();}
 
 /* ===== EXモード：間取りは固定、家具を置く ===== */
 function exBase(x,y){return(EXPLAN[y]||'')[x]||'#';}
 function furnAt(c){return S.furn.find(f=>f.placed&&c[0]>=f.x&&c[0]<f.x+f.w&&c[1]>=f.y&&c[1]<f.y+f.h);}
-function furnFree(f,x,y,w,h){for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){if(exBase(xx,yy)!=='.')return false;if(same([xx,yy],S.rt)&&S.mode==='play')return false;const o=furnAt([xx,yy]);if(o&&o!==f)return false;}return true;}
+function furnFree(f,x,y,w,h){for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){if(exBase(xx,yy)!=='.')return false;if(same([xx,yy],S.rt)&&!(rtRide&&f.id===S.sel))return false;const o=furnAt([xx,yy]);if(o&&o!==f)return false;}return true;}
 function stampEx(){P=EXPLAN.slice();const put=(x,y,ch)=>{P[y]=P[y].slice(0,x)+ch+P[y].slice(x+1);};
  for(const f of S.furn){if(!f.placed)continue;for(let y=f.y;y<f.y+f.h;y++)for(let x=f.x;x<f.x+f.w;x++)put(x,y,FURN.find(d=>d.id===f.id).ch);
   if(f.id==='desk'){if(f.w>=f.h)put(f.x+1,f.y,'P');else put(f.x,f.y+1,'P');}}}
 function findSpot(f,w,h){const cx=12,cy=7,cand=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(furnFree(f,x,y,w,h))cand.push([Math.abs(x-cx)+Math.abs(y-cy),x,y]);cand.sort((a,b)=>a[0]-b[0]);return cand.length?[cand[0][1],cand[0][2]]:null;}
 function saveEx(){try{localStorage.setItem(EX_KEY,JSON.stringify(S.furn));}catch(e){}}
-function afterFurn(){if(Object.keys(S.cab).length){S.cab={};toast('家具を動かしたので、ケーブルを外しました。');}
- if(!CAN_PLACE.includes(at(...S.rt)))S.rt=firstPlace();saveEx();buildRoom();placeDevices();drawCables();update();}
+function afterFurn(){let cut=0;for(const k in S.cab){const l=S.cab[k],src=l[0],okSrc=srcCells().some(s=>same(s,src)),okMid=l.slice(1,-1).every(c=>CABLE_OK.includes(at(...c)));if(!okSrc||!okMid){delete S.cab[k];cut++;}}
+ if(cut)toast('家具とぶつかったケーブルを外しました。');
+ if(!CAN_PLACE.includes(at(...S.rt))){S.rt=firstPlace();for(const k in S.cab)delete S.cab[k];}saveEx();buildRoom();placeDevices();drawCables();update();}
 function furnPut(id){const f=S.furn.find(f=>f.id===id);if(!f)return;S.sel=id;if(f.placed){panelEx();update();return;}
  const sp=findSpot(f,f.w,f.h);if(!sp)return toast('置ける場所がありません。ほかの家具を動かしましょう。');f.x=sp[0];f.y=sp[1];f.placed=true;stampEx();afterFurn();panelEx();}
+function furnMove(dx,dy){const f=S.furn.find(f=>f.id===S.sel);if(!f||!f.placed)return toast('動かす家具を選びましょう。');rtRide=S.rt[0]>=f.x&&S.rt[0]<f.x+f.w&&S.rt[1]>=f.y&&S.rt[1]<f.y+f.h;
+ if(!furnFree(f,f.x+dx,f.y+dy,f.w,f.h)){rtRide=false;return toast('その方向には動かせません。');}if(rtRide)S.rt=[S.rt[0]+dx,S.rt[1]+dy];f.x+=dx;f.y+=dy;rtRide=false;stampEx();afterFurn();}
 function furnRotate(){const f=S.furn.find(f=>f.id===S.sel);if(!f||!f.placed)return toast('回す家具を選びましょう。');if(f.w===f.h)return;
  let x=f.x,y=f.y;if(!furnFree(f,x,y,f.h,f.w)){const sp=findSpot(f,f.h,f.w);if(!sp)return toast('回せる場所がありません。');[x,y]=sp;}
  [f.w,f.h]=[f.h,f.w];f.x=x;f.y=y;stampEx();afterFurn();}
@@ -285,96 +305,98 @@ function furnRemove(){const f=S.furn.find(f=>f.id===S.sel);if(!f||!f.placed)retu
 
 /* ===== 画面 ===== */
 const $=id=>document.getElementById(id);
-function askExPw(){document.querySelectorAll('.over').forEach(o=>o.remove());const d=document.createElement('div');d.className='over';
- d.innerHTML=`<div class="dlg"><h3>EXモードの解除</h3><div class="bd"><p>先生から伝えられたパスワードを入力してください。</p>
+function askPw(id){document.querySelectorAll('.over').forEach(o=>o.remove());const d=document.createElement('div');d.className='over';
+ d.innerHTML=`<div class="dlg"><h3>${stageName(id)}の解除</h3><div class="bd"><p>先生から伝えられたパスワードを入力してください。</p>
  <input id="pw-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="width:100%;font-size:22px;padding:8px 10px;border:2px solid #11B700;letter-spacing:.3em;box-sizing:border-box">
  <p id="pw-msg" style="color:#C0392B;min-height:1.4em;margin:6px 0 0"></p></div>
  <div class="ft"><button class="b" id="pw-x">やめる</button><button class="b on" id="pw-ok">解除する</button></div></div>`;
  document.body.appendChild(d);const inp=$('pw-in');setTimeout(()=>inp.focus(),50);
- const go=()=>{if(inp.value.trim()===EXPW){EXU=true;try{localStorage.setItem(EXU_KEY,'1');}catch(e){}d.remove();S.selId='ex';brief('ex');}else{$('pw-msg').textContent='パスワードが違います。';inp.value='';inp.focus();}};
+ const go=()=>{if(inp.value.trim()===PWS[id]){UNL[id]=true;try{localStorage.setItem(PWKEY(id),'1');}catch(e){}d.remove();S.selId=id;brief(id);}else{$('pw-msg').textContent='パスワードが違います。';inp.value='';inp.focus();}};
  $('pw-ok').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};$('pw-x').onclick=()=>{d.remove();if(S.screen==='select')panelSelect();};}
-function unlockedId(id){if(TEACHER)return true;if(id==='ex')return EXU;return id===0||!!PROG[CASES[id-1].id];}
+function unlockedId(id){if(TEACHER)return true;return id===0||!!UNL[id];}
 function stageName(id){return id==='ex'?'EXモード':`CASE ${CASES[id].id}　${CASES[id].name}`;}
 function tabs(){$('tabs').innerHTML=S.screen==='play'?`<span style="font-size:13px;align-self:center;margin-right:6px">${S.ex?'EXモード':`CASE ${C.id}　${C.name}`}</span><button id="t-sel">ステージ選択</button>`:'';
  const b=$('t-sel');if(b)b.onclick=()=>{S.selId=S.ex?'ex':CASES.indexOf(C);showSelect();};}
 function previewRoom(id){if(id==='ex'){S.ex=true;C=null;S.furn=[];P=EXPLAN.slice();}else{S.ex=false;C=CASES[id];P=C.rows.slice();}
- W=20;H=14;S.mode='edit';S.cab={};S.clear=false;markCells([]);buildRoom();placeDevices();drawCables();render();}
-function showSelect(){S.screen='select';S.el=48;S.zoom=1;S.top=false;document.querySelectorAll('.over').forEach(o=>o.remove());tabs();panelSelect();previewRoom(S.selId);}
+ W=20;H=14;S.mode='play';S.cab={};S.clear=false;markCells([]);buildRoom();placeDevices();drawCables();render();}
+function showSelect(){S.screen='select';S.el=48;S.zoom=1;S.pan=[0,0];S.top=false;document.querySelectorAll('.over').forEach(o=>o.remove());tabs();panelSelect();previewRoom(S.selId);}
 function panelSelect(){const ids=[0,1,2,'ex'];
- $('pn').innerHTML=`<div class="eb">ルーターと暮らす</div><h2>ステージ選択</h2><p class="who">ステージを選ぶと、左に部屋が表示されます。前のステージをクリアすると、次のステージに挑戦できます。EXモードは、先生が伝えるパスワードで解除します。</p>
+ $('pn').innerHTML=`<div class="eb">ルーターと暮らす</div><h2>ステージ選択</h2><p class="who">ステージを選ぶと、左に部屋が表示されます。CASE 2・CASE 3・EXモードは、先生が伝えるパスワードで解除します。</p>
  ${ids.map(id=>{const ok=unlockedId(id),pr=id==='ex'?null:PROG[CASES[id].id];const sub=id==='ex'?'間取りは固定。家具を置いてから配線する':CASES[id].who;
-  return `<button class="card ${S.selId===id?'on':''}" data-s="${id}" ${ok||id==='ex'?'':'disabled'}><b>${stageName(id)}${pr?`<span class="s">${'★'.repeat(pr.l)}</span>`:''}</b><small>${ok?sub:(id==='ex'?'パスワードで解除（先生の合図で）':`CASE ${id}をクリアすると挑戦できます`)}</small></button>`;}).join('')}
+  return `<button class="card ${S.selId===id?'on':''}" data-s="${id}" ><b>${stageName(id)}${pr?`<span class="s">${'★'.repeat(pr.l)}</span>`:''}</b><small>${ok?sub:'パスワードで解除（先生の合図で）'}</small></button>`;}).join('')}
  <div class="row2" style="grid-template-columns:1fr;margin-top:12px"><button class="b on" id="s-go">このステージを始める</button></div>`;
  $('pn').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s==='ex'?'ex':+b.dataset.s;S.selId=id;panelSelect();previewRoom(id);});
  $('s-go').onclick=()=>brief(S.selId);}
-function brief(id){if(id==='ex'&&!unlockedId('ex')){askExPw();return;}if(!unlockedId(id))return;S.screen='brief';S.selId=id;tabs();previewRoom(id);
+function brief(id){if(!unlockedId(id)){askPw(id);return;}S.screen='brief';S.selId=id;tabs();previewRoom(id);
  const cs=id==='ex'?EXC:CASES[id],bf=BRIEF[id==='ex'?'ex':CASES[id].id];const prevC=C;C=id==='ex'?null:CASES[id];
  const conds=cs.conds.map(c=>`<li>${condText(c)}</li>`).join('');C=prevC;
  const devs=[`Wi-Fiルーター ×1`].concat(cs.rep?['中継器 ×1']:[]).concat(cs.cables.map(c=>`LANケーブル（${c.name}用・${c.max}マス）`));
  const d=document.createElement('div');d.className='over';
- d.innerHTML=`<div class="dlg brief"><h3>${stageName(id)}　―　${bf.title}</h3><div class="bd">
- ${id==='ex'?'':`<div class="who">住人：${CASES[id].who}</div>`}
- <h4>このステージのポイント</h4><ul>${bf.points.map(p=>`<li>${p}</li>`).join('')}</ul>
- <h4>渡された機器</h4><ul>${devs.map(x=>`<li>${x}</li>`).join('')}</ul>
- <h4>クリア条件</h4><ul>${conds}</ul>
- <h4>操作</h4><ul><li>ルーター${cs.rep?'・中継器':''}をドラッグ：置き場所の移動</li><li>機器から指でなぞる：ルーターまでLANケーブル</li><li>何もない所をドラッグ：部屋の回転　／　2本指：拡大・縮小</li></ul></div>
+ d.innerHTML=`<div class="dlg brief"><h3>${stageName(id)}</h3><div class="bd">
+ <h4>クリア条件</h4><ul class="bc">${conds}</ul></div>
  <div class="ft"><button class="b" id="bf-back">ステージ選択へ</button><button class="b on" id="bf-go">はじめる</button></div></div>`;
  document.body.appendChild(d);
  $('bf-back').onclick=()=>{d.remove();showSelect();};
- $('bf-go').onclick=()=>{d.remove();S.screen='play';S.az=0;S.el=72;S.top=true;S.zoom=1;id==='ex'?loadEx():loadCase(id);};}
+ $('bf-go').onclick=()=>{d.remove();S.screen='play';S.az=0;S.el=89;S.top=true;S.zoom=1;S.pan=[0,0];id==='ex'?loadEx():loadCase(id);};}
 function panelCase(){const items=[`<li><span>Wi-Fiルーター</span><span>×1</span></li>`].concat(C.rep?[`<li><span>中継器</span><span>×1</span></li>`]:[]).concat(C.cables.map(c=>`<li><span>LANケーブル（${c.name}用）</span><span id="cr-${c.src}"></span></li>`));
  $('pn').innerHTML=`<div class="eb">CASE ${C.id} ／ 3</div><h2>${C.name}</h2><p class="who">住人：${C.who}</p>
  <h3>渡された機器</h3><ul>${items.join('')}</ul><h3>クリア条件</h3><ul class="goal" id="goal"></ul>
- <div class="row2" style="grid-template-columns:1fr"><button class="b" id="b-uncab">ケーブルを外す</button></div>
- <div class="row2"><button class="b" id="v-t">斜めから見る</button><button class="b" id="v-reset">視点を戻す</button></div>
+ <div class="row2"><button class="b" id="b-uncab">ケーブルを外す</button><button class="b on" id="b-done" disabled>この配置で決定</button></div>
+ ${viewButtons()}
  <div class="guide" id="guide"></div>
- <div class="howto"><div><b>ルーターをドラッグ</b>…置き場所を動かす</div>${C.rep?'<div><b>中継器をドラッグ</b>…電波を中継する場所を決める</div>':''}<div><b>${C.cables.map(c=>NAMES[c.src]).join('・')}からなぞる</b>…ルーターまでケーブル</div><div><b>何もない所をドラッグ</b>…部屋を回す</div><div><b>2本指でつまむ</b>…拡大・縮小</div></div>
+ <div class="howto"><div><b>ルーターをドラッグ</b>…置き場所を動かす</div>${C.rep?'<div><b>中継器をドラッグ</b>…電波を中継する場所を決める</div>':''}<div><b>${C.cables.map(c=>NAMES[c.src]).join('・')}からなぞる</b>…ルーターまでケーブル</div><div><b>＋／−ボタン・2本指</b>…拡大・縮小（拡大中は何もない所をドラッグで移動）</div></div>
  <div class="legend">電波：<span><i style="background:#3FAE86"></i>強い</span><span><i style="background:#BFE6D3"></i>普通</span><span><i style="background:#F8DFAE"></i>弱い</span><span><i style="background:#fff"></i>届かない</span><span><i style="background:#F3D36B"></i>コンセント</span></div>`;
  commonButtons();}
 function panelEx(){const sel=S.furn.find(f=>f.id===S.sel);
- $('pn').innerHTML=`<div class="eb">EXモード</div><h2>家具から考える</h2><p class="who">間取りは決まっています。家具を置き、ルーターの置き場所と配線まで考えて部屋を完成させましょう。家具を動かすと、ケーブルは外れます。</p>
- <div class="row2"><button class="b ${S.mode==='edit'?'on':''}" id="x-edit">家具を動かす</button><button class="b ${S.mode==='play'?'on':''}" id="x-play">配線する</button></div>
- <div id="xbody"></div><div class="row2"><button class="b" id="v-t">斜めから見る</button><button class="b" id="v-reset">視点を戻す</button></div><div class="guide" id="guide"></div>`;
- $('x-edit').onclick=()=>{S.mode='edit';placeDevices();drawCables();markCells([]);paintFloor();panelEx();update();};
- $('x-play').onclick=()=>{S.mode='play';if(!CAN_PLACE.includes(at(...S.rt)))S.rt=firstPlace();placeDevices();drawCables();paintFloor();panelEx();update();};
- if(S.mode==='edit'){$('xbody').innerHTML=`<h3>家具（選んで置く・ドラッグで移動）</h3><ul>${S.furn.map(f=>{const d=FURN.find(d=>d.id===f.id);return `<li style="${S.sel===f.id?'font-weight:700':''}"><span>${d.name}</span><span><button class="b" data-f="${f.id}" style="padding:3px 10px;box-shadow:none">${f.placed?(S.sel===f.id?'選択中':'選ぶ'):'置く'}</button></span></li>`;}).join('')}</ul>
-  <div class="row2"><button class="b" id="x-rot">${sel?FURN.find(d=>d.id===sel.id).name+'を回す':'回す'}</button><button class="b" id="x-rm">片付ける</button></div>`;
-  $('xbody').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>furnPut(b.dataset.f));
-  $('x-rot').onclick=furnRotate;$('x-rm').onclick=furnRemove;}
- else{$('xbody').innerHTML=`<h3>渡された機器</h3><ul><li><span>Wi-Fiルーター</span><span>×1</span></li>${EXC.cables.map(c=>`<li><span>LANケーブル（${c.name}用）</span><span id="cr-${c.src}"></span></li>`).join('')}</ul>
-  <h3>クリア条件</h3><ul class="goal" id="goal"></ul><p class="cov" id="xcov"></p><div class="row2"><button class="b" id="b-uncab">ケーブルを外す</button><button class="b" id="x-star">評価を見る</button></div>`;
-  $('x-star').onclick=()=>showReview(false);}
+ $('pn').innerHTML=`<div class="eb">EXモード</div><h2>家具から考える</h2><p class="who">間取りは決まっています。家具を置き、ルーターの置き場所と配線まで考えて部屋を完成させましょう。「家具モード」と「配線モード」を切り替えて進めます。</p>
+ <div class="row2"><button class="b ${S.tool==='furn'?'on':''}" id="t-furn">家具モード</button><button class="b ${S.tool==='wire'?'on':''}" id="t-wire">配線モード</button></div>
+ <h3>家具（「置く」で出し、ドラッグで移動）</h3><ul>${S.furn.map(f=>{const d=FURN.find(d=>d.id===f.id);return `<li style="${S.sel===f.id?'font-weight:700':''}"><span>${d.name}</span><span><button class="b" data-f="${f.id}" style="padding:3px 10px;box-shadow:none">${f.placed?(S.sel===f.id?'選択中':'選ぶ'):'置く'}</button></span></li>`;}).join('')}</ul>
+ <div class="row2" style="grid-template-columns:repeat(4,1fr)"><button class="b" id="x-l" aria-label="左へ">←</button><button class="b" id="x-u" aria-label="上へ">↑</button><button class="b" id="x-d" aria-label="下へ">↓</button><button class="b" id="x-r" aria-label="右へ">→</button></div>
+ <div class="row2"><button class="b" id="x-rot">${sel?FURN.find(d=>d.id===sel.id).name+'を回す':'回す'}</button><button class="b" id="x-rm">片付ける</button></div>
+ <p style="font-size:12.5px;line-height:1.6;margin:6px 0 0"><b>家具モード</b>：家具をドラッグで移動（ゲーム機・パソコンも）。<b>配線モード</b>：ゲーム機・パソコン・光コンセントからなぞってケーブルを引く。</p>
+ <h3>渡された機器</h3><ul><li><span>Wi-Fiルーター</span><span>×1</span></li>${EXC.cables.map(c=>`<li><span>LANケーブル（${c.name}用）</span><span id="cr-${c.src}"></span></li>`).join('')}</ul>
+ <h3>クリア条件</h3><ul class="goal" id="goal"></ul><p class="cov" id="xcov"></p><div class="row2"><button class="b" id="b-uncab">ケーブルを外す</button><button class="b" id="x-star">評価を見る</button></div><div class="row2" style="grid-template-columns:1fr"><button class="b on" id="b-done" disabled>この配置で決定</button></div>
+ ${viewButtons()}<div class="guide" id="guide"></div>`;
+ $('pn').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>furnPut(b.dataset.f));
+ $('t-furn').onclick=()=>{S.tool='furn';panelEx();update();toast('家具モード：家具をドラッグで動かせます。');};$('t-wire').onclick=()=>{S.tool='wire';panelEx();update();toast('配線モード：なぞってケーブルを引けます。');};
+ $('x-l').onclick=()=>furnMove(-1,0);$('x-r').onclick=()=>furnMove(1,0);$('x-u').onclick=()=>furnMove(0,-1);$('x-d').onclick=()=>furnMove(0,1);
+ $('x-rot').onclick=furnRotate;$('x-rm').onclick=furnRemove;$('x-star').onclick=()=>showReview(false);
  commonButtons();}
-function commonButtons(){const u=$('b-uncab');if(u)u.onclick=()=>{if(!Object.keys(S.cab).length)return toast('ケーブルはまだ引いていません。');S.cab={};drawCables();update();toast('ケーブルを外しました。');};
- $('v-t').textContent=S.top?'斜めから見る':'真上から見る';
- $('v-t').onclick=()=>{S.top=!S.top;S.el=S.top?72:42;$('v-t').textContent=S.top?'斜めから見る':'真上から見る';camAnim();};
- $('v-reset').onclick=()=>{S.az=0;S.el=72;S.zoom=1;S.top=true;$('v-t').textContent='斜めから見る';camAnim();};}
+function doneBtn(ok){const b=$('b-done');if(!b)return;b.disabled=!ok||S.clear;b.textContent=ok?'この配置で決定':'条件を満たすと決定できます';}
+function viewButtons(){return `<div class="row2" style="grid-template-columns:1fr 1fr 1fr 1fr"><button class="b" id="v-in">＋</button><button class="b" id="v-out">−</button><button class="b" id="v-t">斜め</button><button class="b" id="v-reset">戻す</button></div>`;}
+function commonButtons(){const dn=$('b-done');if(dn)dn.onclick=()=>{const CC=S.ex?EXC:C;if(!CC.conds.every(condOK))return;S.clear=true;doneBtn(true);showReview(true);};const u=$('b-uncab');if(u)u.onclick=()=>{if(!Object.keys(S.cab).length)return toast('ケーブルはまだ引いていません。');S.cab={};drawCables();update();toast('ケーブルを外しました。');};
+ $('v-t').textContent=S.top?'斜め':'真上';
+ $('v-t').onclick=()=>{S.top=!S.top;S.az=0;S.el=S.top?89:55;$('v-t').textContent=S.top?'斜め':'真上';camAnim();};
+ $('v-reset').onclick=()=>{S.az=0;S.el=89;S.zoom=1;S.pan=[0,0];S.top=true;$('v-t').textContent='斜め';camAnim();};
+ $('v-in').onclick=()=>{setZoom(S.zoom*1.25);};$('v-out').onclick=()=>{setZoom(S.zoom/1.25);};}
 function firstPlace(not){for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(CAN_PLACE.includes(at(x,y))&&!same([x,y],not)&&!same([x,y],S.rt))return[x,y];return[1,1];}
 function guide(t){const g=$('guide');if(!g)return;if(t){g.innerHTML=t;return;}
- if(S.ex&&S.mode==='edit'){g.innerHTML='「置く」で家具を部屋に出し、<b>ドラッグ</b>で動かします。向きは「回す」で変えられます。全て置いたら「配線する」へ。';return;}
  const CC=S.ex?EXC:C;
- const ng=CC.conds.find(c=>!condOK(c));if(!ng){g.innerHTML='全ての条件を満たしました。';return;}
- g.innerHTML={place:'まだ置いていない家具があります。「家具を動かす」に戻って、全て置きましょう。',sig:'ルーター'+(CC.rep?'と中継器':'')+'を<b>ドラッグ</b>して、電波の届く場所を探しましょう。部屋のラベルに電波の強さが出ます。',wire:ng.src==='O'?'<b>光コンセント（ONU）から指でなぞって</b>、ルーターまでケーブルを引きましょう。':`<b>${NAMES[ng.src]}から指でなぞって</b>、ルーターまでケーブルを引きましょう。`,power:'ルーター'+(CC.rep?'と中継器':'')+'は、電源のために<b>コンセント（黄色の小さな四角）の隣</b>に置きます。',walk:'ケーブルが<b>通路（斜線のマス）</b>を通っています。通路を避ける道でつなぎ直しましょう。'}[ng.t];}
+ const ng=CC.conds.find(c=>!condOK(c));if(!ng){g.innerHTML='全ての条件を満たしました。この配置でよければ、<b>「この配置で決定」</b>を押しましょう。';return;}
+ g.innerHTML={place:'まだ置いていない家具があります。右の一覧の「置く」で、全て部屋に出しましょう。',sig:'ルーター'+(CC.rep?'と中継器':'')+'を<b>ドラッグ</b>して、電波の届く場所を探しましょう。部屋のラベルに電波の強さが出ます。<br>電波と暮らしは両立しにくいことがあります。条件を満たせる範囲で、<b>暮らしで困らない場所</b>（棚や机の上なども置ける）を探しましょう。',wire:(S.ex&&S.tool==='furn'?'<b>配線モード</b>に切り替えてから、':'')+(ng.src==='O'?'<b>光コンセント（ONU）から指でなぞって</b>、ルーターまでケーブルを引きましょう。':`<b>${NAMES[ng.src]}から指でなぞって</b>、ルーターまでケーブルを引きましょう。`),power:'ルーター'+(CC.rep?'と中継器':'')+'は、電源のために<b>コンセント（黄色の小さな四角）の隣</b>に置きます。',walk:'ケーブルが<b>通路（斜線のマス）</b>を通っています。通路を避ける道でつなぎ直しましょう。'}[ng.t];}
 function update(){if(!S.ex&&C){$('goal').innerHTML=C.conds.map(c=>`<li class="${condOK(c)?'ok':''}"><span>${condText(c)}</span>${condTag(c)}</li>`).join('');
   C.cables.forEach(c=>{const e=$('cr-'+c.src);if(!e)return;const k=Object.keys(S.cab).find(k=>at(...S.cab[k][0])===c.src),n=k?S.cab[k].length-(connected(k)?1:0):0;e.textContent=`残り ${c.max-n}マス`;});
-  if(!drag)guide();if(!S.clear&&C.conds.every(condOK)){S.clear=true;setTimeout(()=>showReview(true),300);}}
+  if(!drag)guide();doneBtn(C.conds.every(condOK));}
  if(S.ex&&S.mode==='play'){const g=$('goal');if(g)g.innerHTML=EXC.conds.map(c=>`<li class="${condOK(c)?'ok':''}"><span>${condText(c)}</span>${condTag(c)}</li>`).join('');
   EXC.cables.forEach(c=>{const e=$('cr-'+c.src);if(!e)return;const k=Object.keys(S.cab).find(k=>at(...S.cab[k][0])===c.src),n=k?S.cab[k].length-(connected(k)?1:0):0;e.textContent=`残り ${c.max-n}マス`;});
   const cv=$('xcov');if(cv){const st=stars();cv.innerHTML=`部屋の${st.cov}%に「普通」以上の電波`;}
-  if(!drag)guide();if(!S.clear&&EXC.conds.every(condOK)){S.clear=true;setTimeout(()=>showReview(true),300);}}
+  if(!drag)guide();doneBtn(EXC.conds.every(condOK));}
  else if(S.ex){markCells([]);if(!drag)guide();}
  render();}
 function showReview(isClear){const st=stars(),rc=realChecks(),noTalk=!S.ex&&C&&C.noTalk;markCells(noTalk?[]:rc.flatMap(r=>r.cells));render();
  if(isClear&&!S.ex){const prev=PROG[C.id]||{w:0,l:0};PROG[C.id]={w:Math.max(prev.w,st.wave),l:Math.max(prev.l,st.life)};saveProg();tabs();}
- const d=document.createElement('div');d.className='over';
+ const d=document.createElement('div');d.className='over rv';
  d.innerHTML=`<div class="dlg ${isClear?'clear':''}"><h3>${S.ex?'EXモード　評価':`CASE ${C.id}　クリア`}</h3><div class="bd">
  <div class="stars"><div><b>電波の評価</b><span>${starStr(st.wave)}</span><small>部屋の${st.cov}%に「普通」以上</small></div><div><b>暮らしの評価</b><span class="sec">${starStr(st.life)}</span><small>${rc.length?`困る点が${rc.length}件`:'困る点なし'}</small></div></div>
- ${noTalk?'<p style="font-size:13.5px;line-height:1.7;border:2px solid var(--fg);padding:8px 10px;background:#FFF8E1">条件はクリア。暮らしの評価の理由は、この後に全体で確認。</p>':`<div class="talk"><div class="face">先輩</div><ul>${rc.length?rc.slice(0,3).map(r=>`<li><b>${r.t}</b><br>${r.why}</li>`).join('')+(rc.length>3?`<li>ほかにも${rc.length-3}件あります。部屋の赤いマスを見てみよう。</li>`:''):'<li>電波も、暮らしやすさもばっちり。現実でもこの配線で困らないね。</li>'}</ul></div>`}
- ${isClear&&rc.length&&!noTalk?'<p style="font-size:13px;margin-top:6px">条件はクリア。暮らしの評価を上げたい人は、配線を直して再挑戦。</p>':''}</div>
- <div class="ft"><button class="b" id="rv-x">${isClear?'配線を直す':'閉じる'}</button>${isClear&&!S.ex&&C.id===2?'<button class="b" id="rv-ex">EXモードへ</button>':''}${isClear&&!S.ex?`<button class="b on" id="rv-n">${C.id===2?'CASE 3へ（任意）':C.id<3?`CASE ${C.id+1}へ`:'EXモードへ'}</button>`:''}</div></div>`;
+ ${noTalk&&!isClear?'<p style="font-size:13.5px;line-height:1.7;border:2px solid var(--fg);padding:8px 10px;background:#FFF8E1">暮らしの評価の理由は、この後に全体で確認。</p>':noTalk?'':`<div class="talk"><div class="face">先輩</div><ul>${rc.length?rc.slice(0,3).map(r=>`<li><b>${jw(r.t)}</b><br>${jw(r.why)}</li>`).join('')+(rc.length>3?`<li>ほかにも${rc.length-3}件あります。<wbr>部屋の赤いマスを<wbr>見てみよう。</li>`:''):'<li>電波も、<wbr>暮らしやすさもばっちり。<wbr>現実でも<wbr>この配線で<wbr>困らないね。</li>'}</ul></div>`}
+ ${isClear&&rc.length&&!noTalk?'<p style="font-size:13px;margin-top:6px">条件はクリア。<wbr>暮らしの評価を<wbr>上げたい人は、<wbr>配線を直して<wbr>再挑戦。</p>':''}
+ ${isClear&&!S.ex&&C.id===1?'<div style="font-size:15px;line-height:1.8;border:2px solid var(--fg);padding:10px 12px;margin-top:8px;background:#FFF8E1"><b>クリア。次の2つを進めよう。</b><br>①この画面を<wbr>スクリーンショットして、<wbr>MetaMoJiの<wbr>ワークシートに<wbr>貼り付ける。<br>②ワークシートの<wbr>「CASE 1を終えて」を<wbr>記入する。<br><span style="font-size:13px">記入が終わったら、<wbr>先生の話を待とう。<wbr>CASE 2は、<wbr>先生が伝える<wbr>パスワードで<wbr>始められる。</span></div>':''}
+ ${noTalk?'':`<div style="font-size:13px;line-height:1.7;border:2px solid #11B700;padding:8px 10px;margin-top:8px;background:#F3FBEE"><b>${st.wave===3&&st.life===3?'両方★3。':'全部★3でなくてよい。'}</b>${st.wave===3&&st.life===3?'ただ、<wbr>実際の部屋では、<wbr>電波と暮らしの<wbr>どちらかを<wbr>優先する場面も多い。':'電波を上げると<wbr>暮らしが下がる、<wbr>暮らしを上げると<wbr>電波が下がる、<wbr>ということは<wbr>よくある。'}<br>大事なのは、<wbr><b>どちらを優先したか、<wbr>その理由</b>。ワークシートに書いておこう。</div>`}</div>
+ <div class="ft"><button class="b" id="rv-x">${isClear?'配線を直す':'閉じる'}</button>${isClear&&!S.ex&&C.id===2?'<button class="b" id="rv-ex">EXモードへ</button>':''}${isClear&&!S.ex&&C.id!==1?`<button class="b on" id="rv-n">${C.id===2?'CASE 3へ（任意）':C.id<3?`CASE ${C.id+1}へ`:'EXモードへ'}</button>`:''}</div></div>`;
  document.body.appendChild(d);
- $('rv-x').onclick=()=>{d.remove();if(isClear){S.clear=false;S.retry=true;}};
+ $('rv-x').onclick=()=>{d.remove();if(isClear){S.clear=false;S.retry=true;update();}};
  const xb=$('rv-ex');if(xb)xb.onclick=()=>{d.remove();brief('ex');};const n=$('rv-n');if(n)n.onclick=()=>{d.remove();brief(C.id<3?C.id:'ex');};}
+const jw=t=>String(t);
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2000);}
 
 /* ===== 読み込み ===== */
@@ -383,10 +405,9 @@ function loadCase(i){S.ex=false;S.mode='play';C=CASES[i];P=C.rows.slice();W=P[0]
  buildRoom();placeDevices();drawCables();panelCase();tabs();camAnim();update();}
 function loadEx(){S.ex=true;C=null;let saved=null;try{saved=JSON.parse(localStorage.getItem(EX_KEY));}catch(e){}
  S.furn=FURN.map(d=>{const v=Array.isArray(saved)&&saved.find(f=>f.id===d.id);return v?{id:d.id,x:v.x,y:v.y,w:v.w,h:v.h,placed:!!v.placed}:{id:d.id,x:0,y:0,w:d.w,h:d.h,placed:false};});
- S.sel=null;W=20;H=14;stampEx();reset();S.mode='edit';S.rt=[2,7];S.rep=null;buildRoom();placeDevices();drawCables();panelEx();tabs();camAnim();update();}
+ S.sel=null;W=20;H=14;stampEx();reset();S.mode='play';S.tool='furn';S.rt=[2,7];S.rep=null;buildRoom();placeDevices();drawCables();panelEx();tabs();camAnim();update();}
 addEventListener('resize',resize);
-const SPIN=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function spin(){if(S.screen!=='play'&&SPIN){S.az+=.0012;camNow();}requestAnimationFrame(spin);})();
+
 showSelect();resize();
 window.__t={showSelect,brief,S,update,areaLv,at,CAM,view,get C(){return C},CASES,loadCase,loadEx,realChecks,stars,condOK,sigFrom,repOn,coverage,bfsLen,get P(){return P},PROG};
 </script></body></html>
