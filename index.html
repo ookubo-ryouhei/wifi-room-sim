@@ -59,6 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .over.rv .dlg .bd{flex:1}
 .over.rv .stars span{font-size:26px}
 .over.rv .ft{justify-content:stretch;flex-wrap:nowrap}.over.rv .ft .b{flex:1;padding:9px 4px;white-space:nowrap;font-size:13px}
+.pwrow{padding:0 16px 14px}.pwl{font-size:13px;font-weight:700;margin-bottom:4px}.pwi{display:flex;gap:8px}.pwi input{flex:1;min-width:0;font-size:18px;padding:6px 10px;border:2px solid #11B700;letter-spacing:.2em}.pwi input::placeholder{letter-spacing:0;font-size:13px}.pwi .b{padding:6px 14px;white-space:nowrap;font-size:13px}#rv-pwmsg{color:#C0392B;font-size:12.5px;min-height:1.2em;margin-top:3px}
 .over.rv .bd,.over.rv .bd *{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .brief ul.bc li{font-size:22px;line-height:1.6;font-weight:700;padding:6px 0 6px 1.1em;border-bottom:1px solid #DDD}
 .brief ul.bc li::before{content:"□ "}
@@ -118,7 +119,7 @@ const CABLE_OK='.pEC=O';         // ケーブルが通れる
 const PROG_KEY='hitori-denpa.v1',EX_KEY='hitori-denpa.ex2.v1',TEACHER=new URLSearchParams(location.search).has('teacher');
 let PROG={};try{PROG=JSON.parse(localStorage.getItem(PROG_KEY))||{};}catch(e){}
 const saveProg=()=>{try{localStorage.setItem(PROG_KEY,JSON.stringify(PROG));}catch(e){}};
-const PWS={1:'2222',2:'0303',ex:'1210'},PWKEY=id=>id==='ex'?'hitori-denpa.exunlock.v1':'hitori-denpa.unlock'+id+'.v1';const UNL={};for(const k of [1,2,'ex']){try{UNL[k]=localStorage.getItem(PWKEY(k))==='1';}catch(e){UNL[k]=false;}}
+const PWS={1:'2222',ex:'1210'},PWKEY=id=>id==='ex'?'hitori-denpa.exunlock.v1':'hitori-denpa.unlock'+id+'.v1';const UNL={};for(const k of [1,2,'ex']){try{UNL[k]=localStorage.getItem(PWKEY(k))==='1';}catch(e){UNL[k]=false;}}
 
 /* ===== 状態 ===== */
 let C=null,P=[],W=20,H=14;
@@ -313,7 +314,7 @@ function askPw(id){document.querySelectorAll('.over').forEach(o=>o.remove());con
  document.body.appendChild(d);const inp=$('pw-in');setTimeout(()=>inp.focus(),50);
  const go=()=>{if(inp.value.trim()===PWS[id]){UNL[id]=true;try{localStorage.setItem(PWKEY(id),'1');}catch(e){}d.remove();S.selId=id;brief(id);}else{$('pw-msg').textContent='パスワードが違います。';inp.value='';inp.focus();}};
  $('pw-ok').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};$('pw-x').onclick=()=>{d.remove();if(S.screen==='select')panelSelect();};}
-function unlockedId(id){if(TEACHER)return true;return id===0||!!UNL[id];}
+function unlockedId(id){if(TEACHER)return true;if(id===2)return !!PROG[CASES[1].id];return id===0||!!UNL[id];}
 function stageName(id){return id==='ex'?'EXモード':`CASE ${CASES[id].id}　${CASES[id].name}`;}
 function tabs(){$('tabs').innerHTML=S.screen==='play'?`<span style="font-size:13px;align-self:center;margin-right:6px">${S.ex?'EXモード':`CASE ${C.id}　${C.name}`}</span><button id="t-sel">ステージ選択</button>`:'';
  const b=$('t-sel');if(b)b.onclick=()=>{S.selId=S.ex?'ex':CASES.indexOf(C);showSelect();};}
@@ -321,13 +322,13 @@ function previewRoom(id){if(id==='ex'){S.ex=true;C=null;S.furn=[];P=EXPLAN.slice
  W=20;H=14;S.mode='play';S.cab={};S.clear=false;markCells([]);buildRoom();placeDevices();drawCables();render();}
 function showSelect(){S.screen='select';S.el=48;S.zoom=1;S.pan=[0,0];S.top=false;document.querySelectorAll('.over').forEach(o=>o.remove());tabs();panelSelect();previewRoom(S.selId);}
 function panelSelect(){const ids=[0,1,2,'ex'];
- $('pn').innerHTML=`<div class="eb">ルーターと暮らす</div><h2>ステージ選択</h2><p class="who">ステージを選ぶと、左に部屋が表示されます。CASE 2・CASE 3・EXモードは、先生が伝えるパスワードで解除します。</p>
+ $('pn').innerHTML=`<div class="eb">ルーターと暮らす</div><h2>ステージ選択</h2><p class="who">ステージを選ぶと、左に部屋が表示されます。CASE 2とEXモードは、先生が伝えるパスワードで解除します。CASE 3は、CASE 2をクリアすると挑戦できます。</p>
  ${ids.map(id=>{const ok=unlockedId(id),pr=id==='ex'?null:PROG[CASES[id].id];const sub=id==='ex'?'間取りは固定。家具を置いてから配線する':CASES[id].who;
-  return `<button class="card ${S.selId===id?'on':''}" data-s="${id}" ><b>${stageName(id)}${pr?`<span class="s">${'★'.repeat(pr.l)}</span>`:''}</b><small>${ok?sub:'パスワードで解除（先生の合図で）'}</small></button>`;}).join('')}
+  return `<button class="card ${S.selId===id?'on':''}" data-s="${id}" ><b>${stageName(id)}${pr?`<span class="s">${'★'.repeat(pr.l)}</span>`:''}</b><small>${ok?sub:(id===2?'CASE 2をクリアすると挑戦できます':'パスワードで解除（先生の合図で）')}</small></button>`;}).join('')}
  <div class="row2" style="grid-template-columns:1fr;margin-top:12px"><button class="b on" id="s-go">このステージを始める</button></div>`;
  $('pn').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s==='ex'?'ex':+b.dataset.s;S.selId=id;panelSelect();previewRoom(id);});
  $('s-go').onclick=()=>brief(S.selId);}
-function brief(id){if(!unlockedId(id)){askPw(id);return;}S.screen='brief';S.selId=id;tabs();previewRoom(id);
+function brief(id){if(!unlockedId(id)){if(PWS[id])askPw(id);else toast('CASE 2をクリアすると挑戦できます。');return;}S.screen='brief';S.selId=id;tabs();previewRoom(id);
  const cs=id==='ex'?EXC:CASES[id],bf=BRIEF[id==='ex'?'ex':CASES[id].id];const prevC=C;C=id==='ex'?null:CASES[id];
  const conds=cs.conds.map(c=>`<li>${condText(c)}</li>`).join('');C=prevC;
  const devs=[`Wi-Fiルーター ×1`].concat(cs.rep?['中継器 ×1']:[]).concat(cs.cables.map(c=>`LANケーブル（${c.name}用・${c.max}マス）`));
@@ -362,12 +363,9 @@ function panelEx(){const sel=S.furn.find(f=>f.id===S.sel);
  $('x-l').onclick=()=>furnMove(-1,0);$('x-r').onclick=()=>furnMove(1,0);$('x-u').onclick=()=>furnMove(0,-1);$('x-d').onclick=()=>furnMove(0,1);
  $('x-rot').onclick=furnRotate;$('x-rm').onclick=furnRemove;$('x-star').onclick=()=>showReview(false);
  commonButtons();}
-function doneBtn(ok){const b=$('b-done');if(!b)return;b.disabled=!ok||S.clear;b.textContent=ok?'この配置で決定':'条件を満たすと決定できます';}
-function viewButtons(){return `<div class="row2" style="grid-template-columns:1fr 1fr 1fr 1fr"><button class="b" id="v-in">＋</button><button class="b" id="v-out">−</button><button class="b" id="v-t">斜め</button><button class="b" id="v-reset">戻す</button></div>`;}
+function doneBtn(ok){const b=$('b-done');if(!b)return;b.disabled=!ok||S.clear;b.textContent=ok?'この配置で決定':'条件を満たすと決定できます';b.style.fontSize=ok?'':'11.5px';b.style.whiteSpace='nowrap';}
+function viewButtons(){return `<div class="row2"><button class="b" id="v-in">＋ 拡大</button><button class="b" id="v-out">− 縮小</button></div>`;}
 function commonButtons(){const dn=$('b-done');if(dn)dn.onclick=()=>{const CC=S.ex?EXC:C;if(!CC.conds.every(condOK))return;S.clear=true;doneBtn(true);showReview(true);};const u=$('b-uncab');if(u)u.onclick=()=>{if(!Object.keys(S.cab).length)return toast('ケーブルはまだ引いていません。');S.cab={};drawCables();update();toast('ケーブルを外しました。');};
- $('v-t').textContent=S.top?'斜め':'真上';
- $('v-t').onclick=()=>{S.top=!S.top;S.az=0;S.el=S.top?89:55;$('v-t').textContent=S.top?'斜め':'真上';camAnim();};
- $('v-reset').onclick=()=>{S.az=0;S.el=89;S.zoom=1;S.pan=[0,0];S.top=true;$('v-t').textContent='斜め';camAnim();};
  $('v-in').onclick=()=>{setZoom(S.zoom*1.25);};$('v-out').onclick=()=>{setZoom(S.zoom/1.25);};}
 function firstPlace(not){for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(CAN_PLACE.includes(at(x,y))&&!same([x,y],not)&&!same([x,y],S.rt))return[x,y];return[1,1];}
 function guide(t){const g=$('guide');if(!g)return;if(t){g.innerHTML=t;return;}
@@ -390,11 +388,13 @@ function showReview(isClear){const st=stars(),rc=realChecks(),noTalk=!S.ex&&C&&C
  <div class="stars"><div><b>電波の評価</b><span>${starStr(st.wave)}</span><small>部屋の${st.cov}%に「普通」以上</small></div><div><b>暮らしの評価</b><span class="sec">${starStr(st.life)}</span><small>${rc.length?`困る点が${rc.length}件`:'困る点なし'}</small></div></div>
  ${noTalk&&!isClear?'<p style="font-size:13.5px;line-height:1.7;border:2px solid var(--fg);padding:8px 10px;background:#FFF8E1">暮らしの評価の理由は、この後に全体で確認。</p>':noTalk?'':`<div class="talk"><div class="face">先輩</div><ul>${rc.length?rc.slice(0,3).map(r=>`<li><b>${jw(r.t)}</b><br>${jw(r.why)}</li>`).join('')+(rc.length>3?`<li>ほかにも${rc.length-3}件あります。<wbr>部屋の赤いマスを<wbr>見てみよう。</li>`:''):'<li>電波も、<wbr>暮らしやすさもばっちり。<wbr>現実でも<wbr>この配線で<wbr>困らないね。</li>'}</ul></div>`}
  ${isClear&&rc.length&&!noTalk?'<p style="font-size:13px;margin-top:6px">条件はクリア。<wbr>暮らしの評価を<wbr>上げたい人は、<wbr>配線を直して<wbr>再挑戦。</p>':''}
- ${isClear&&!S.ex&&C.id===1?'<div style="font-size:15px;line-height:1.8;border:2px solid var(--fg);padding:10px 12px;margin-top:8px;background:#FFF8E1"><b>クリア。次の2つを進めよう。</b><br>①この画面を<wbr>スクリーンショットして、<wbr>MetaMoJiの<wbr>ワークシートに<wbr>貼り付ける。<br>②ワークシートの<wbr>「CASE 1を終えて」を<wbr>記入する。<br><span style="font-size:13px">記入が終わったら、<wbr>先生の話を待とう。<wbr>CASE 2は、<wbr>先生が伝える<wbr>パスワードで<wbr>始められる。</span></div>':''}
+ ${isClear&&!S.ex&&C.id===1?'<div style="font-size:15px;line-height:1.8;border:2px solid var(--fg);padding:10px 12px;margin-top:8px;background:#FFF8E1"><b>クリア。次の2つを進めよう。</b><br>①この画面を<wbr>スクリーンショットして、<wbr>MetaMoJiの<wbr>ワークシートに<wbr><b style="color:var(--acc)">貼り付ける。</b><br>②ワークシートの<wbr>「CASE 1を終えて」を<wbr><b style="color:var(--acc)">記入する。</b><br><span style="font-size:13px">記入が終わったら、<wbr>先生の話を待とう。<wbr>CASE 2は、<wbr>先生が伝える<wbr>パスワードで<wbr>始められる。</span></div>':''}
+ ${isClear&&!S.ex&&C.id===2?'<div style="font-size:15px;line-height:1.8;border:2px solid var(--fg);padding:10px 12px;margin-top:8px;background:#FFF8E1"><b>クリア。次の2つを進めよう。</b><br>①ワークシートの<wbr>「CASE 2・3を終えて」を<wbr><b style=\"color:var(--acc)\">記入する。</b><br>②書けたら、<wbr><b style=\"color:var(--acc)\">CASE 3へ</b>（早く終えた人）。</div>':''}${isClear&&!S.ex&&C.id===3?'<div style="font-size:15px;line-height:1.8;border:2px solid var(--fg);padding:10px 12px;margin-top:8px;background:#FFF8E1"><b>クリア。</b><br>ワークシートの<wbr>「CASE 2・3を終えて」に<wbr><b style=\"color:var(--acc)\">書き足す。</b></div>':''}
  ${noTalk?'':`<div style="font-size:13px;line-height:1.7;border:2px solid #11B700;padding:8px 10px;margin-top:8px;background:#F3FBEE"><b>${st.wave===3&&st.life===3?'両方★3。':'全部★3でなくてよい。'}</b>${st.wave===3&&st.life===3?'ただ、<wbr>実際の部屋では、<wbr>電波と暮らしの<wbr>どちらかを<wbr>優先する場面も多い。':'電波を上げると<wbr>暮らしが下がる、<wbr>暮らしを上げると<wbr>電波が下がる、<wbr>ということは<wbr>よくある。'}<br>大事なのは、<wbr><b>どちらを優先したか、<wbr>その理由</b>。ワークシートに書いておこう。</div>`}</div>
- <div class="ft"><button class="b" id="rv-x">${isClear?'配線を直す':'閉じる'}</button>${isClear&&!S.ex&&C.id===2?'<button class="b" id="rv-ex">EXモードへ</button>':''}${isClear&&!S.ex&&C.id!==1?`<button class="b on" id="rv-n">${C.id===2?'CASE 3へ（任意）':C.id<3?`CASE ${C.id+1}へ`:'EXモードへ'}</button>`:''}</div></div>`;
+ <div class="ft"><button class="b" id="rv-x">${isClear?'配線を直す':'閉じる'}</button>${isClear&&!S.ex&&C.id===2?'<button class="b" id="rv-ex">EXモードへ</button>':''}${isClear&&!S.ex&&C.id!==1?`<button class="b on" id="rv-n">${C.id===2?'CASE 3へ（任意）':C.id<3?`CASE ${C.id+1}へ`:'EXモードへ'}</button>`:''}</div>${isClear&&!S.ex&&C.id===1?`<div class="pwrow"><div class="pwl">CASE 2のパスワード</div><div class="pwi"><input id="rv-pw" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="先生の合図で入力"><button class="b on" id="rv-pwgo">CASE 2へ</button></div><p id="rv-pwmsg"></p></div>`:''}</div>`;
  document.body.appendChild(d);
  $('rv-x').onclick=()=>{d.remove();if(isClear){S.clear=false;S.retry=true;update();}};
+ const pg=$('rv-pwgo');if(pg){const pi=$('rv-pw'),go=()=>{if(unlockedId(1)||pi.value.trim()===PWS[1]){UNL[1]=true;try{localStorage.setItem(PWKEY(1),'1');}catch(e){}d.remove();S.selId=1;brief(1);}else{$('rv-pwmsg').textContent='パスワードが違います。';pi.value='';pi.focus();}};pg.onclick=go;pi.onkeydown=e=>{if(e.key==='Enter')go();};}
  const xb=$('rv-ex');if(xb)xb.onclick=()=>{d.remove();brief('ex');};const n=$('rv-n');if(n)n.onclick=()=>{d.remove();brief(C.id<3?C.id:'ex');};}
 const jw=t=>String(t);
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2000);}
